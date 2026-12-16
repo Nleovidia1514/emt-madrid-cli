@@ -25,7 +25,7 @@ $ emt arrivals 72 --line 27
 Requires Node.js 22.18 or later.
 
 ```sh
-git clone <this repository> emt-madrid-cli
+git clone https://github.com/Nleovidia1514/emt-madrid-cli.git
 cd emt-madrid-cli
 npm install
 npm run build
