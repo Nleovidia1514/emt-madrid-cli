@@ -1,0 +1,83 @@
+{
+  "last_updated": "2026-12-16T17:04:25Z",
+  "ttl": 15,
+  "data": {
+    "stations": [
+      {
+        "station_id": "1406",
+        "num_vehicles_available": 15,
+        "num_vehicles_disabled": 0,
+        "num_bikes_overflow": 3,
+        "num_docks_available": 11,
+        "num_docks_disabled": 0,
+        "last_reported": "2026-12-16T17:03:53.259Z",
+        "is_installed": true,
+        "is_renting": true,
+        "is_returning": true,
+        "vehicle_docks_available": [
+          {
+            "vehicle_type_ids": ["EFIT"],
+            "count": 11
+          }
+        ],
+        "vehicle_types_available": [
+          {
+            "vehicle_type_id": "EFIT",
+            "count": 18,
+            "geofenced_count": 3
+          }
+        ]
+      },
+      {
+        "station_id": "1437",
+        "num_vehicles_available": 0,
+        "num_vehicles_disabled": 0,
+        "num_bikes_overflow": 0,
+        "num_docks_available": 22,
+        "num_docks_disabled": 1,
+        "last_reported": "2026-11-20T08:36:13.229Z",
+        "is_installed": true,
+        "is_renting": false,
+        "is_returning": false,
+        "vehicle_docks_available": [
+          {
+            "vehicle_type_ids": ["EFIT"],
+            "count": 22
+          }
+        ],
+        "vehicle_types_available": [
+          {
+            "vehicle_type_id": "EFIT",
+            "count": 0
+          }
+        ]
+      },
+      {
+        "station_id": "1445",
+        "num_vehicles_available": 7,
+        "num_vehicles_disabled": 4,
+        "num_bikes_overflow": 2,
+        "num_docks_available": 7,
+        "num_docks_disabled": 1,
+        "last_reported": "2026-12-16T17:03:01.163Z",
+        "is_installed": true,
+        "is_renting": true,
+        "is_returning": true,
+        "vehicle_docks_available": [
+          {
+            "vehicle_type_ids": ["EFIT"],
+            "count": 7
+          }
+        ],
+        "vehicle_types_available": [
+          {
+            "vehicle_type_id": "EFIT",
+            "count": 9,
+            "geofenced_count": 2
+          }
+        ]
+      }
+    ]
+  },
+  "version": "3.0"
+}

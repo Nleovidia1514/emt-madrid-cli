@@ -1,0 +1,30 @@
+{
+  "code": "00",
+  "data": [
+    {
+      "title": "Canal de Noticias de la Empresa Municipal de Transportes de Madrid",
+      "link": "http://feeds.feedburner.com/emtmadrid",
+      "item": [
+        {
+          "category": ["2", "143", "145"],
+          "GoogleTransitEffect": "09 - Parada trasladada",
+          "rssAfectaDesde": "17/09/2018 8:00:00",
+          "description": "Desde las 8:00 horas, las líneas 2, 143 y 145 trasladan la parada 151 &amp; sus avisos.<p><img src='http://feeds.emtmadrid.es:8082/images/icono.png'/></p>",
+          "pubDate": "Fri, 14 Sep 2018 14:19:48 GMT",
+          "title": "Obras: Doctor Esquerdo",
+          "rssAfectaHasta": "14/09/2019 16:28:00",
+          "link": "http://feeds.emtmadrid.es:8082/docs/traslado-parada-151.pdf",
+          "guid": "8C118D8E-5038-4DAC-801B-5148E73907E4"
+        },
+        {
+          "category": "N26",
+          "rssAfectaDesde": "20/09/2018 23:00:00",
+          "description": "Desvío por obras.",
+          "pubDate": "Wed, 19 Sep 2018 10:00:00 GMT",
+          "title": "Desvío de la línea N26",
+          "guid": "0A1B2C3D-0000-4000-8000-000000000026"
+        }
+      ]
+    }
+  ]
+}

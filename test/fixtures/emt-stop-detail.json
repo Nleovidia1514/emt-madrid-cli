@@ -1,0 +1,44 @@
+{
+  "code": "00",
+  "data": [
+    {
+      "stops": [
+        {
+          "pmv": "61242",
+          "name": "Cibeles",
+          "geometry": { "type": "Point", "coordinates": [-3.69214452424823, 40.4203613685499] },
+          "stop": "72",
+          "dataLine": [
+            {
+              "headerB": "CHAMARTIN",
+              "direction": "B",
+              "headerA": "SOL/SEVILLA",
+              "label": "5",
+              "stopTime": "22:58",
+              "minFreq": "9",
+              "startTime": "06:30",
+              "maxFreq": "20",
+              "dayType": "LA",
+              "line": "005"
+            },
+            {
+              "headerB": "PIO XII",
+              "direction": "A",
+              "headerA": "CONDE DE CASAL",
+              "label": "14",
+              "stopTime": "23:30",
+              "minFreq": "5",
+              "startTime": "06:20",
+              "maxFreq": "13",
+              "dayType": "LA",
+              "line": "014"
+            }
+          ],
+          "postalAddress": "Pº de Recoletos, 2 (Pza. de Cibeles)"
+        }
+      ]
+    }
+  ],
+  "description": "Data recovered  OK, (lapsed: 10049 millsecs)",
+  "datetime": "2018-10-23T07:00:32.830552"
+}

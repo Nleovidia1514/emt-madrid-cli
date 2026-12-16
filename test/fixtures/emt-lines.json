@@ -1,0 +1,59 @@
+{
+  "code": "00",
+  "description": " Data recovered OK (lapsed: 148 millsecs)",
+  "data": [
+    {
+      "line": "361",
+      "label": "001",
+      "nameA": "ESTACION DE ATOCHA",
+      "nameB": "MONCLOA",
+      "group": "110",
+      "startDate": "16/12/2026",
+      "endDate": "16/12/2026",
+      "longLine1": 4863,
+      "longLine2": 4776,
+      "order": 1,
+      "color": "00aecf"
+    },
+    {
+      "line": "001",
+      "label": "1",
+      "nameA": "CRISTO REY",
+      "nameB": "PROSPERIDAD",
+      "group": "110",
+      "startDate": "16/12/2026",
+      "endDate": "16/12/2026",
+      "longLine1": 8818,
+      "longLine2": 8776,
+      "order": 3,
+      "color": "0072ce"
+    },
+    {
+      "line": "068",
+      "label": "C1",
+      "nameA": "CIRCULAR 1",
+      "nameB": "CIRCULAR 1",
+      "group": "110",
+      "startDate": "16/12/2026",
+      "endDate": "16/12/2026",
+      "longLine1": 9648,
+      "longLine2": 8112,
+      "order": 3,
+      "color": "0072ce"
+    },
+    {
+      "line": "501",
+      "label": "N1",
+      "nameA": "CIBELES",
+      "nameB": "SANCHINARRO",
+      "group": "320",
+      "startDate": "16/12/2026",
+      "endDate": "16/12/2026",
+      "longLine1": 16318,
+      "longLine2": 11199,
+      "order": 5,
+      "color": "050505",
+      "forecolor": "f2fb02"
+    }
+  ]
+}

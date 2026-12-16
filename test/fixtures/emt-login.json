@@ -1,0 +1,16 @@
+{
+  "code": "00",
+  "description": "Register user: example with token: 3bd5855a-ed3d-41d5-8b4b-182726f86031",
+  "datetime": "2019-10-01T16:35:39.521302",
+  "data": [
+    {
+      "updatedAt": "2019-05-08T07:23:40.7500000",
+      "userName": "example",
+      "accessToken": "3bd5855a-ed3d-41d5-8b4b-182726f86031",
+      "tokenSecExpiration": 86400,
+      "email": "user@example.com",
+      "idUser": "2f104b08-f8bf-4199-a4bc-c6ecc42ad6ba",
+      "apiCounter": { "current": 5, "dailyUse": 250000, "owner": 1 }
+    }
+  ]
+}

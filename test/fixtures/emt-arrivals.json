@@ -1,0 +1,50 @@
+{
+  "code": "00",
+  "description": "Data recovered  OK, (lapsed: 91 millsecs)",
+  "datetime": "2019-11-21T07:07:44.352933",
+  "data": [
+    {
+      "Arrive": [
+        {
+          "line": "27",
+          "stop": "62",
+          "isHead": "False",
+          "destination": "PLAZA CASTILLA",
+          "deviation": 0,
+          "bus": 540,
+          "geometry": { "type": "Point", "coordinates": [-3.691451613067933, 40.408835411999064] },
+          "estimateArrive": 280,
+          "DistanceBus": 1005,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "45",
+          "stop": "62",
+          "isHead": "False",
+          "destination": "REINA VICTORIA",
+          "deviation": 0,
+          "bus": 6746,
+          "geometry": { "type": "Point", "coordinates": [-3.6928317878395864, 40.413189298653414] },
+          "estimateArrive": 71,
+          "DistanceBus": 363,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "27",
+          "stop": "62",
+          "isHead": "False",
+          "destination": "PLAZA CASTILLA",
+          "deviation": 0,
+          "bus": 517,
+          "geometry": { "type": "Point", "coordinates": [-3.69348715193224, 40.40498402900478] },
+          "estimateArrive": 999999,
+          "DistanceBus": 9373,
+          "positionTypeBus": "0"
+        }
+      ],
+      "StopInfo": [],
+      "ExtraInfo": [],
+      "Incident": {}
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "last_updated": "2026-12-16T17:04:25Z",
+  "ttl": 10,
+  "data": {
+    "stations": [
+      {
+        "vehicle_types_capacity": [
+          {
+            "vehicle_type_ids": [
+              "ASTRO",
+              "BOOST",
+              "CHLOE",
+              "COSMO",
+              "EFIT",
+              "FIT",
+              "ICONIC",
+              "METRO_BASE",
+              "METRO_CONNECTED",
+              "TRAILER"
+            ],
+            "count": 20
+          }
+        ],
+        "vehicle_docks_capacity": [
+          {
+            "vehicle_type_ids": [
+              "ASTRO",
+              "BOOST",
+              "CHLOE",
+              "COSMO",
+              "EFIT",
+              "FIT",
+              "ICONIC",
+              "METRO_BASE",
+              "METRO_CONNECTED",
+              "TRAILER"
+            ],
+            "count": 27
+          }
+        ],
+        "station_id": "1406",
+        "external_id": "bd1293eb-e361-11ef-b60c-0a6335ea8bbb",
+        "name": [
+          {
+            "text": "2 - Metro Callao",
+            "language": "en"
+          },
+          {
+            "text": "2 - Metro Callao",
+            "language": "fr"
+          },
+          {
+            "text": "2 - Metro Callao",
+            "language": "nl"
+          },
+          {
+            "text": "2 - Metro Callao",
+            "language": "es"
+          }
+        ],
+        "lat": 40.4204,
+        "lon": -3.7056899999999997,
+        "address": "Calle Miguel Moya, 1",
+        "capacity": 47,
+        "is_charging_station": true,
+        "rental_methods": ["key", "transitcard", "creditcard", "phone"],
+        "is_virtual_station": false,
+        "short_name": [
+          {
+            "text": "2",
+            "language": "en"
+          },
+          {
+            "text": "2",
+            "language": "fr"
+          },
+          {
+            "text": "2",
+            "language": "nl"
+          },
+          {
+            "text": "2",
+            "language": "es"
+          }
+        ],
+        "station_area": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [-3.705777098028018, 40.4207645387523],
+                [-3.705820013372256, 40.42036022653303],
+                [-3.705637623159243, 40.420319386779795],
+                [-3.705425728647067, 40.420335722684065],
+                [-3.705457915155246, 40.420758412827674],
+                [-3.705747593728854, 40.420784958496874],
+                [-3.705777098028018, 40.42076045480266],
+                [-3.705777098028018, 40.4207645387523]
+              ]
+            ]
+          ]
+        },
+        "rental_uris": {}
+      },
+      {
+        "vehicle_types_capacity": [],
+        "vehicle_docks_capacity": [
+          {
+            "vehicle_type_ids": [
+              "ASTRO",
+              "BOOST",
+              "CHLOE",
+              "COSMO",
+              "EFIT",
+              "FIT",
+              "ICONIC",
+              "METRO_BASE",
+              "METRO_CONNECTED",
+              "TRAILER"
+            ],
+            "count": 23
+          }
+        ],
+        "station_id": "1437",
+        "external_id": "bd12edad-e361-11ef-b60c-0a6335ea8bbb",
+        "name": [
+          {
+            "text": "33 - Puerta del Sol",
+            "language": "en"
+          },
+          {
+            "text": "33 - Puerta del Sol",
+            "language": "fr"
+          },
+          {
+            "text": "33 - Puerta del Sol",
+            "language": "nl"
+          },
+          {
+            "text": "33 - Puerta del Sol",
+            "language": "es"
+          }
+        ],
+        "lat": 40.4165363,
+        "lon": -3.7032264,
+        "address": "Calle Carretas, 3",
+        "capacity": 23,
+        "is_charging_station": true,
+        "rental_methods": ["key", "transitcard", "creditcard", "phone"],
+        "is_virtual_station": false,
+        "short_name": [
+          {
+            "text": "33",
+            "language": "en"
+          },
+          {
+            "text": "33",
+            "language": "fr"
+          },
+          {
+            "text": "33",
+            "language": "nl"
+          },
+          {
+            "text": "33",
+            "language": "es"
+          }
+        ],
+        "rental_uris": {}
+      },
+      {
+        "vehicle_types_capacity": [
+          {
+            "vehicle_type_ids": [
+              "ASTRO",
+              "BOOST",
+              "CHLOE",
+              "COSMO",
+              "EFIT",
+              "FIT",
+              "ICONIC",
+              "METRO_BASE",
+              "METRO_CONNECTED",
+              "TRAILER"
+            ],
+            "count": 20
+          }
+        ],
+        "vehicle_docks_capacity": [
+          {
+            "vehicle_type_ids": [
+              "ASTRO",
+              "BOOST",
+              "CHLOE",
+              "COSMO",
+              "EFIT",
+              "FIT",
+              "ICONIC",
+              "METRO_BASE",
+              "METRO_CONNECTED",
+              "TRAILER"
+            ],
+            "count": 19
+          }
+        ],
+        "station_id": "1445",
+        "external_id": "bd1308de-e361-11ef-b60c-0a6335ea8bbb",
+        "name": [
+          {
+            "text": "41 - Metro Antón Martín",
+            "language": "en"
+          },
+          {
+            "text": "41 - Metro Antón Martín",
+            "language": "fr"
+          },
+          {
+            "text": "41 - Metro Antón Martín",
+            "language": "nl"
+          },
+          {
+            "text": "41 - Metro Antón Martín",
+            "language": "es"
+          }
+        ],
+        "lat": 40.4122047,
+        "lon": -3.6991147000000004,
+        "address": "Calle Atocha, 56",
+        "capacity": 39,
+        "is_charging_station": true,
+        "rental_methods": ["key", "transitcard", "creditcard", "phone"],
+        "is_virtual_station": false,
+        "short_name": [
+          {
+            "text": "41",
+            "language": "en"
+          },
+          {
+            "text": "41",
+            "language": "fr"
+          },
+          {
+            "text": "41",
+            "language": "nl"
+          },
+          {
+            "text": "41",
+            "language": "es"
+          }
+        ],
+        "station_area": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [-3.699281306041593, 40.4122414921221],
+                [-3.698994309676999, 40.412083218843435],
+                [-3.6988494703901953, 40.41226395668632],
+                [-3.6991270790232367, 40.41239465945667],
+                [-3.699281306041593, 40.4122414921221]
+              ]
+            ]
+          ]
+        },
+        "rental_uris": {}
+      }
+    ]
+  },
+  "version": "3.0"
+}

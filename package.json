@@ -1,0 +1,43 @@
+{
+  "name": "emt-madrid-cli",
+  "version": "0.1.0",
+  "description": "EMT Madrid buses and BiciMAD from the terminal, with JSON output and an MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "emt": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run typecheck && npm test",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "emt",
+    "madrid",
+    "bus",
+    "bicimad",
+    "gbfs",
+    "mcp",
+    "cli"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "prettier": "3.9.6",
+    "typescript": "7.0.2"
+  }
+}

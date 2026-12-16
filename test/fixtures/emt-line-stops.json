@@ -1,0 +1,106 @@
+{
+  "code": "00",
+  "description": "Data recovered OK",
+  "datetime": "2026-12-16T18:29:20.321372",
+  "data": [
+    {
+      "line": "068",
+      "label": "C1",
+      "stops": [
+        {
+          "stop": "1890",
+          "name": "Cuatro Caminos",
+          "postalAddress": "Raimundo Fernández Villaverde, 2",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-3.7030778919681, 40.4468405647608]
+          },
+          "pmv": "61322",
+          "dataLine": ["068", "529", "870"]
+        },
+        {
+          "stop": "2693",
+          "name": "Fernández Villaverde-Ponzano",
+          "postalAddress": "Raimundo Fernández Villaverde, 32",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-3.69892299910574, 40.4465323874369]
+          },
+          "pmv": "61401",
+          "dataLine": ["068", "149", "529"]
+        },
+        {
+          "stop": "2695",
+          "name": "Fernández Villaverde-Alonso Cano",
+          "postalAddress": "Raimundo Fernández Villaverde, 50",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-3.69626362853855, 40.4464087704961]
+          },
+          "pmv": null,
+          "dataLine": ["068"]
+        }
+      ],
+      "timeTable": [
+        {
+          "IdLine": "068",
+          "Label": "C1",
+          "nameA": "CIRCULAR 1",
+          "typeOfDays": [
+            {
+              "Direction1": {
+                "StartTime": "07:00",
+                "StopTime": "23:30",
+                "MinimunFrequency": "9",
+                "MaximumFrequency": "19",
+                "Frequency": null
+              },
+              "Direction2": {
+                "StartTime": "07:00",
+                "StopTime": "23:00",
+                "MinimunFrequency": "9",
+                "MaximumFrequency": "19",
+                "Frequency": null
+              },
+              "DayType": "FE"
+            },
+            {
+              "Direction1": {
+                "StartTime": "06:00",
+                "StopTime": "23:30",
+                "MinimunFrequency": "4",
+                "MaximumFrequency": "12",
+                "Frequency": null
+              },
+              "Direction2": {
+                "StartTime": "05:25",
+                "StopTime": "23:00",
+                "MinimunFrequency": "4",
+                "MaximumFrequency": "12",
+                "Frequency": null
+              },
+              "DayType": "LA"
+            },
+            {
+              "Direction1": {
+                "StartTime": "06:00",
+                "StopTime": "23:30",
+                "MinimunFrequency": "7",
+                "MaximumFrequency": "16",
+                "Frequency": null
+              },
+              "Direction2": {
+                "StartTime": "05:25",
+                "StopTime": "23:00",
+                "MinimunFrequency": "7",
+                "MaximumFrequency": "16",
+                "Frequency": null
+              },
+              "DayType": "SA"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
