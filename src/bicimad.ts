@@ -87,13 +87,14 @@ async function stations() {
   return { updatedAt: status.last_updated, stations: joined };
 }
 
-export type StationFilter = {
+type StationFilter = {
   query?: string;
-  near?: { lat: number; lon: number; radius: number };
-  limit: number;
+  near?: { lat: number; lon: number; radius?: number };
+  limit?: number;
 };
 
-export async function findStations({ query, near, limit }: StationFilter) {
+export async function findStations({ query, near: point, limit = 10 }: StationFilter) {
+  const near = point && { ...point, radius: point.radius ?? 500 };
   const { updatedAt, stations: all } = await stations();
   const byQuery = all.filter(
     (station) => !query || matchesQuery(query, station.name, station.address ?? ''),

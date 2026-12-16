@@ -151,8 +151,8 @@ npm run check       # Prettier, types and tests
 node src/cli.ts …   # run from source without building
 ```
 
-Tests use fixtures in `test/fixtures`: the BiciMAD ones are cut from the real feed, and the EMT
-ones follow the examples in EMT's API reference (see the README there).
+Tests use fixtures in `test/fixtures`, cut down from live BiciMAD and EMT answers; the README
+there says what each one holds.
 
 ## License
 

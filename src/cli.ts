@@ -11,7 +11,6 @@ import {
   searchWords,
   stationNumber,
   stopId,
-  todayInMadrid,
   VERSION,
 } from './common.ts';
 import { EmtClient } from './emt.ts';
@@ -40,24 +39,11 @@ Free registration: https://mobilitylabs.emtmadrid.es
 Exit codes: 0 ok, 1 upstream or network error, 2 usage, 3 credentials, 4 not found.
 Errors are printed as JSON on stderr.`;
 
-type Values = {
-  line?: string;
-  limit?: string;
-  radius?: string;
-  date?: string;
-  direction?: string;
-  query?: string;
-  near?: string;
-};
+type Values = ReturnType<typeof parseCommandLine>['values'];
 
-function integer(
-  value: string | undefined,
-  name: string,
-  min: number,
-  max: number,
-  fallback: number,
-) {
-  if (value === undefined) return fallback;
+/** Undefined when the option is not given, so the default stays with the code that uses it. */
+function integer(value: string | undefined, name: string, min: number, max: number) {
+  if (value === undefined) return undefined;
   return input(z.coerce.number().int().min(min).max(max), value, name);
 }
 
@@ -91,7 +77,7 @@ async function run(positionals: string[], values: Values): Promise<unknown> {
             required(rest.slice(1).join(' ') || undefined, 'words to search'),
             'words to search',
           ),
-          integer(values.limit, 'limit', 1, 200, 10),
+          integer(values.limit, 'limit', 1, 200),
         );
       if (rest[0] === 'near') {
         // One "lat,lon" argument: Madrid's longitudes are negative, and a separate "-3.70"
@@ -100,16 +86,16 @@ async function run(positionals: string[], values: Values): Promise<unknown> {
         return emt.stopsNear(
           coordinate(lat, latitude, 'latitude'),
           coordinate(lon, longitude, 'longitude'),
-          integer(values.radius, 'radius', 50, 1000, 300),
+          integer(values.radius, 'radius', 50, 1000),
         );
       }
       throw new CliError('usage', 'Use emt stops search <words> or emt stops near <lat>,<lon>.');
     case 'lines':
       return emt.lines(
-        values.date === undefined ? todayInMadrid() : input(z.iso.date(), values.date, 'date'),
+        values.date === undefined ? undefined : input(z.iso.date(), values.date, 'date'),
       );
     case 'line': {
-      const direction = integer(values.direction, 'direction', 1, 2, 1) === 2 ? 2 : 1;
+      const direction = integer(values.direction, 'direction', 1, 2) === 2 ? 2 : 1;
       return emt.lineStops(input(lineLabel, required(rest[0], 'line'), 'line'), direction);
     }
     case 'alerts':
@@ -122,9 +108,9 @@ async function run(positionals: string[], values: Values): Promise<unknown> {
           near: near && {
             lat: coordinate(near[0], latitude, 'latitude in --near'),
             lon: coordinate(near[1], longitude, 'longitude in --near'),
-            radius: integer(values.radius, 'radius', 50, 5000, 500),
+            radius: integer(values.radius, 'radius', 50, 5000),
           },
-          limit: integer(values.limit, 'limit', 1, 1000, 10),
+          limit: integer(values.limit, 'limit', 1, 1000),
         });
       }
       if (rest[0] === 'station')
@@ -187,9 +173,7 @@ async function main(argv: string[]): Promise<void> {
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
   } catch (error) {
     if (!(error instanceof CliError)) throw error;
-    process.stderr.write(
-      `${JSON.stringify({ error: { code: error.code, message: error.message } })}\n`,
-    );
+    process.stderr.write(`${JSON.stringify(error)}\n`);
     process.exitCode = error.exitCode;
   }
 }

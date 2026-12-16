@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 
-export const VERSION: string = z
-  .object({ version: z.string() })
-  .parse(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))).version;
+export const VERSION: string = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+).version;
 
 const USER_AGENT = `emt-madrid-cli/${VERSION}`;
 const TIMEOUT_MS = 15_000;
@@ -30,6 +30,11 @@ export class CliError extends Error {
 
   get exitCode(): number {
     return EXIT_CODES[this.code];
+  }
+
+  /** The shape both the CLI (on stderr) and the MCP tools give an error. */
+  toJSON() {
+    return { error: { code: this.code, message: this.message } };
   }
 }
 
@@ -91,7 +96,7 @@ export function memo<T>(ttlMs: number, load: (key: string) => Promise<T>) {
   };
 }
 
-export function normalizeText(text: string): string {
+function normalizeText(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 

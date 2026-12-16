@@ -10,7 +10,6 @@ import {
   searchWords,
   stationNumber,
   stopId,
-  todayInMadrid,
   VERSION,
 } from './common.ts';
 import { EmtClient } from './emt.ts';
@@ -23,8 +22,7 @@ async function reply(load: () => Promise<unknown>) {
     return { content: [{ type: 'text' as const, text: JSON.stringify(await load(), null, 2) }] };
   } catch (error) {
     if (!(error instanceof CliError)) throw error;
-    const text = JSON.stringify({ error: { code: error.code, message: error.message } });
-    return { content: [{ type: 'text' as const, text }], isError: true };
+    return { content: [{ type: 'text' as const, text: JSON.stringify(error) }], isError: true };
   }
 }
 
@@ -55,7 +53,7 @@ export function createServer(emt = new EmtClient()): McpServer {
       }),
       annotations: READ_ONLY,
     },
-    ({ query, limit }) => reply(() => emt.searchStops(query, limit ?? 10)),
+    ({ query, limit }) => reply(() => emt.searchStops(query, limit)),
   );
   server.registerTool(
     'find_stops_near',
@@ -69,7 +67,7 @@ export function createServer(emt = new EmtClient()): McpServer {
       }),
       annotations: READ_ONLY,
     },
-    ({ lat, lon, radius_m }) => reply(() => emt.stopsNear(lat, lon, radius_m ?? 300)),
+    ({ lat, lon, radius_m }) => reply(() => emt.stopsNear(lat, lon, radius_m)),
   );
   server.registerTool(
     'get_stop',
@@ -103,7 +101,7 @@ export function createServer(emt = new EmtClient()): McpServer {
       }),
       annotations: READ_ONLY,
     },
-    ({ date }) => reply(() => emt.lines(date ?? todayInMadrid())),
+    ({ date }) => reply(() => emt.lines(date)),
   );
   server.registerTool(
     'get_line_stops',
@@ -119,7 +117,7 @@ export function createServer(emt = new EmtClient()): McpServer {
       }),
       annotations: READ_ONLY,
     },
-    ({ line, direction }) => reply(() => emt.lineStops(line, direction ?? 1)),
+    ({ line, direction }) => reply(() => emt.lineStops(line, direction)),
   );
   server.registerTool(
     'get_service_alerts',
@@ -152,10 +150,8 @@ export function createServer(emt = new EmtClient()): McpServer {
         if ((lat === undefined) !== (lon === undefined))
           throw new CliError('usage', 'Give both lat and lon, or neither.');
         const near =
-          lat !== undefined && lon !== undefined
-            ? { lat, lon, radius: radius_m ?? 500 }
-            : undefined;
-        return findStations({ query, near, limit: limit ?? 10 });
+          lat !== undefined && lon !== undefined ? { lat, lon, radius: radius_m } : undefined;
+        return findStations({ query, near, limit });
       }),
   );
   server.registerTool(

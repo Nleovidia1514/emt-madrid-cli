@@ -405,7 +405,7 @@ export class EmtClient {
     };
   }
 
-  async stopsNear(lat: number, lon: number, radius: number) {
+  async stopsNear(lat: number, lon: number, radius = 300) {
     const answer = await this.#call(
       'GET',
       `v2/transport/busemtmad/stops/arroundxy/${lon}/${lat}/${radius}/`,
@@ -434,7 +434,7 @@ export class EmtClient {
     };
   }
 
-  async searchStops(query: string, limit: number) {
+  async searchStops(query: string, limit = 10) {
     const { stops, updatedAt } = await this.#allStops('');
     const matches = stops.filter((stop) => matchesQuery(query, stop.name));
     return {
@@ -451,7 +451,7 @@ export class EmtClient {
     };
   }
 
-  async lines(date: string) {
+  async lines(date = todayInMadrid()) {
     const { lines, updatedAt } = await this.#lines(date);
     return {
       date,
@@ -466,7 +466,7 @@ export class EmtClient {
     };
   }
 
-  async lineStops(label: string, direction: 1 | 2) {
+  async lineStops(label: string, direction: 1 | 2 = 1) {
     const date = todayInMadrid();
     const line = (await this.#lines(date)).lines.find(
       (candidate) => candidate.label.toUpperCase() === label.toUpperCase(),
