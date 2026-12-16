@@ -38,13 +38,17 @@ export async function getJson(
   init: RequestInit = {},
 ): Promise<{ status: number; body: unknown }> {
   const host = new URL(url).host;
-  let response: Response;
+  let status: number;
+  let text: string;
   try {
-    response = await fetch(url, {
+    const response = await fetch(url, {
       ...init,
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...init.headers },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    status = response.status;
+    // The connection can still drop, or the timeout fire, while the body arrives.
+    text = await response.text();
   } catch (error) {
     if (
       error instanceof TypeError ||
@@ -53,11 +57,10 @@ export async function getJson(
       throw new CliError('network_error', `Could not reach ${host}: ${error.message}`);
     throw error;
   }
-  const text = await response.text();
   try {
-    return { status: response.status, body: JSON.parse(text) };
+    return { status, body: JSON.parse(text) };
   } catch {
-    throw new CliError('api_error', `${host} answered HTTP ${response.status} without JSON.`);
+    throw new CliError('api_error', `${host} answered HTTP ${status} without JSON.`);
   }
 }
 
@@ -74,10 +77,13 @@ export function parse<T>(schema: z.ZodType<T>, value: unknown, what: string): T 
 export function memo<T>(ttlMs: number, load: (key: string) => Promise<T>) {
   const entries = new Map<string, { expires: number; value: Promise<T> }>();
   return (key: string): Promise<T> => {
+    const now = Date.now();
     const hit = entries.get(key);
-    if (hit && hit.expires > Date.now()) return hit.value;
+    if (hit && hit.expires > now) return hit.value;
+    // Drop what has expired, so a long-running MCP server does not keep every key it was asked.
+    for (const [old, entry] of entries) if (entry.expires <= now) entries.delete(old);
     const value = load(key);
-    entries.set(key, { expires: Date.now() + ttlMs, value });
+    entries.set(key, { expires: now + ttlMs, value });
     value.catch(() => {
       if (entries.get(key)?.value === value) entries.delete(key);
     });
@@ -89,12 +95,14 @@ export function normalizeText(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
 
-/** True when every word of the query appears in one of the texts, ignoring case and accents. */
+/**
+ * True when every word of the query appears in one of the texts, ignoring case and accents. A query
+ * with no words matches nothing.
+ */
 export function matchesQuery(query: string, ...texts: string[]): boolean {
+  const words = normalizeText(query).split(' ').filter(Boolean);
   const haystack = normalizeText(texts.join(' '));
-  return normalizeText(query)
-    .split(' ')
-    .every((word) => haystack.includes(word));
+  return words.length > 0 && words.every((word) => haystack.includes(word));
 }
 
 export function distanceMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -114,6 +122,11 @@ export const lineLabel = z
 export const stationNumber = z
   .string()
   .regex(/^[A-Za-z0-9]{1,8}$/, 'Expected a BiciMAD station number such as 2.');
+export const searchWords = z
+  .string()
+  .trim()
+  .min(2, 'Expected at least two letters or digits.')
+  .max(80, 'Expected at most 80 characters.');
 export const latitude = z.number().min(-90).max(90);
 export const longitude = z.number().min(-180).max(180);
 
@@ -127,4 +140,30 @@ export function input<T>(schema: z.ZodType<T>, value: unknown, name: string): T 
 /** Today's date in Madrid as YYYY-MM-DD. */
 export function todayInMadrid(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+}
+
+const madridOffsetFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Europe/Madrid',
+  timeZoneName: 'longOffset',
+});
+
+/** Madrid's offset from UTC at an instant: "+01:00" in winter, "+02:00" in summer. */
+function madridOffset(instant: number): string {
+  const offset = /GMT([+-]\d{2}:\d{2})/.exec(madridOffsetFormat.format(instant))?.[1];
+  if (offset === undefined) throw new Error('This Node.js build cannot tell the time in Madrid.');
+  return offset;
+}
+
+/**
+ * Turns a Madrid wall-clock time without offset, such as 2026-12-16T18:29:17.600123, into an
+ * ISO time with its offset: 2026-12-16T18:29:17+01:00.
+ */
+export function madridTimeToIso(local: string): string {
+  const wallClock = local.slice(0, 19);
+  const readAsUtc = Date.parse(`${wallClock}Z`);
+  // Madrid's offsets are whole hours.
+  const hours = (offset: string) => Number(offset.slice(0, 3)) * 3_600_000;
+  // The offset at the wall clock read as UTC is wrong only in the hour around a change, so it is
+  // read again at the instant that first offset gives.
+  return wallClock + madridOffset(readAsUtc - hours(madridOffset(readAsUtc)));
 }

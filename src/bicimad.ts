@@ -13,7 +13,8 @@ const StationInformation = z.object({
       z.object({
         station_id: z.string(),
         name: Localized,
-        short_name: Localized,
+        // Optional in GBFS: one station without it must not fail the whole feed.
+        short_name: Localized.optional(),
         lat: z.number(),
         lon: z.number(),
         address: z.string().optional(),
@@ -66,7 +67,7 @@ async function stations() {
     if (!live) return [];
     return [
       {
-        number: spanish(station.short_name),
+        number: station.short_name ? spanish(station.short_name) : station.station_id,
         id: station.station_id,
         name: spanish(station.name),
         address: station.address ?? null,
@@ -120,7 +121,11 @@ export async function findStations({ query, near, limit }: StationFilter) {
 
 export async function getStation(numberOrId: string) {
   const { updatedAt, stations: all } = await stations();
-  const station = all.find((s) => s.number === numberOrId) ?? all.find((s) => s.id === numberOrId);
+  // Numbers such as 1a and 1b have letters, which people may type in either case.
+  const wanted = numberOrId.toLowerCase();
+  const station =
+    all.find((s) => s.number.toLowerCase() === wanted) ??
+    all.find((s) => s.id.toLowerCase() === wanted);
   if (!station) throw new CliError('not_found', `BiciMAD has no station ${numberOrId}.`);
   return { station, updated_at: updatedAt, source: BICIMAD_SOURCE };
 }

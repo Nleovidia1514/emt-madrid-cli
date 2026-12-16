@@ -12,10 +12,11 @@ $ emt arrivals 72 --line 27
   "stop": "72",
   "line": "27",
   "arrivals": [
-    { "line": "27", "destination": "PLAZA CASTILLA", "seconds": 280, "minutes": 4,
-      "beyond_range": false, "distance_m": 1005, "bus": "540" }
+    { "line": "27", "destination": "PLAZA CASTILLA", "seconds": 155, "minutes": 2,
+      "beyond_range": false, "distance_m": 392, "bus": "532" }
   ],
-  "source": "EMT Madrid MobilityLabs (openapi.emtmadrid.es)"
+  "updated_at": "2026-12-16T18:29:17+01:00",
+  "source": "Powered by EMT de Madrid (http://www.emtmadrid.es)"
 }
 ```
 
@@ -52,7 +53,7 @@ it logs in again once.
 | `emt arrivals <stop> [--line <line>]`                                                      | Real-time estimates for the next buses, soonest first              |
 | `emt stop <stop>`                                                                          | Address and lines of a stop, with first and last bus and frequency |
 | `emt stops search <words> [--limit <n>]`                                                   | Stops whose name contains every word, ignoring case and accents    |
-| `emt stops near <lat> <lon> [--radius <m>]`                                                | Stops around a point, nearest first (default 300 m)                |
+| `emt stops near <lat>,<lon> [--radius <m>]`                                                | Stops around a point, nearest first (default 300 m)                |
 | `emt lines [--date <YYYY-MM-DD>]`                                                          | Lines in service on a date (default today in Madrid)               |
 | `emt line <line> [--direction 1\|2]`                                                       | Stops of a line in order; direction 1 goes towards its `to`        |
 | `emt alerts [--line <line>]`                                                               | Service alerts: works, diversions, moved stops                     |
@@ -64,7 +65,16 @@ Notes on the data:
 
 - `seconds` and `minutes` are null with `beyond_range: true` when EMT says the bus is over 45
   minutes away (90 on night lines).
+- `updated_at` is when EMT or BiciMAD produced the data, as an ISO time; for buses it is Madrid
+  time with its offset. A cached list keeps the time of the answer it came from. EMT does not date
+  `emt lines` and `emt stops near`, so there it is null.
 - `day_type` in `emt stop` is EMT's: `LA` weekdays, `SA` Saturdays, `FE` Sundays and holidays.
+- `line` is the label shown on the bus; `code` is EMT's internal number. They differ: line `1` has
+  code `001`, while line `001` (Atocha–Moncloa) has code `361`. Commands take the label.
+- `emt alerts` leaves out alerts whose period has ended, and gives `from` and `until` as ISO times
+  in Madrid time. `--line` matches the lines EMT tags on each alert; a few alerts come with no lines
+  tagged (`lines: []`) and are kept with `--line` too, since only their text says which lines they
+  affect.
 - `total` in searches counts every match; `--limit` only cuts the list.
 - A BiciMAD station with `renting` or `returning` false is closed for that and keeps its last
   counts. Check `last_reported`.
@@ -87,7 +97,7 @@ Errors go to stderr as JSON, with an exit code that does not change between vers
 | 0    |                                      | OK                                             |
 | 1    | `api_error`, `network_error`         | EMT or BiciMAD failed or answered unexpectedly |
 | 2    | `usage`                              | Unknown command or invalid argument            |
-| 3    | `missing_credentials`, `auth_failed` | No credentials, or EMT rejected them           |
+| 3    | `missing_credentials`, `auth_failed` | No usable credentials, or EMT rejected them    |
 | 4    | `not_found`                          | No such stop, line or station                  |
 
 A failed or unreadable answer is always an error, never an empty list.
@@ -119,9 +129,12 @@ anything, and it never uses your EMT or BiciMAD customer account.
 
 ## Sources and etiquette
 
-- **Buses:** [EMT Madrid MobilityLabs](https://mobilitylabs.emtmadrid.es) (`openapi.emtmadrid.es`),
-  documented at https://apidocs.emtmadrid.es. EMT asks to be mentioned as the source, so every
-  answer carries a `source` field.
+- **Buses:** Powered by [EMT de Madrid](http://www.emtmadrid.es). The data comes from the
+  [MobilityLabs](https://mobilitylabs.emtmadrid.es) API (`openapi.emtmadrid.es`), documented at
+  https://apidocs.emtmadrid.es. Its terms of use allow reusing the data, as long as it is credited
+  "Powered by EMT de Madrid" with a link to EMT and EMT's update dates are kept. That is why every
+  bus answer carries that `source` and an `updated_at`, and the MCP server asks agents to show the
+  credit. The keys are personal under the same terms: do not share yours.
 - **BiciMAD:** the public [GBFS](https://gbfs.org) v3 feed at `madrid.publicbikesystem.net`, listed
   in the [MobilityData catalog](https://github.com/MobilityData/gbfs/blob/master/systems.csv). The
   feed does not state a license.

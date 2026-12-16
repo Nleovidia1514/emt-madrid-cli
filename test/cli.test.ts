@@ -42,4 +42,27 @@ describe('emt', () => {
     assert.equal(result.status, 3);
     assert.equal(error(result.stderr).code, 'missing_credentials');
   });
+
+  // Without credentials, exit 3 means the arguments were read and the CLI went on to log in.
+  it('reads stops near as one lat,lon argument, or as two numbers after --', () => {
+    assert.equal(emt('stops', 'near', '40.4169,-3.7035').status, 3);
+    assert.equal(emt('stops', 'near', '--', '40.4169', '-3.7035').status, 3);
+  });
+
+  it('refuses a blank coordinate instead of reading it as 0', () => {
+    for (const args of [
+      ['stops', 'near', '40.4169,'],
+      ['stops', 'near', ',-3.7035'],
+      ['bicimad', 'stations', '--near', '40.4169, '],
+    ]) {
+      const result = emt(...args);
+      assert.equal(result.status, 2, args.join(' '));
+      assert.equal(error(result.stderr).code, 'usage');
+    }
+  });
+
+  it('refuses a search with no words', () => {
+    assert.equal(emt('stops', 'search', '  ').status, 2);
+    assert.equal(emt('bicimad', 'stations', '--query', ' ').status, 2);
+  });
 });

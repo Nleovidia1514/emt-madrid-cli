@@ -18,7 +18,10 @@ beforeEach(() => {
     ],
   });
 });
-afterEach(() => mock.restoreAll());
+afterEach(() => {
+  mock.timers.reset();
+  mock.restoreAll();
+});
 
 describe('findStations', () => {
   it('joins each station with its live status', async () => {
@@ -87,5 +90,31 @@ describe('a failing feed', () => {
       findStations({ limit: 10 }),
       (error) => error instanceof CliError && error.code === 'api_error' && error.exitCode === 1,
     );
+  });
+});
+
+// Last in the file: it leaves its altered station information in the hour-long cache.
+describe('a feed with unusual station numbers', () => {
+  it('finds a lettered number in either case, and numbers a station without one by its id', async () => {
+    type Station = { station_id: string; short_name?: unknown };
+    const info = fixture('bicimad-station-information.json') as { data: { stations: Station[] } };
+    const [lettered, unnumbered] = info.data.stations;
+    assert.ok(lettered && unnumbered);
+    lettered.short_name = [{ text: '1a', language: 'es' }];
+    delete unnumbered.short_name;
+    mock.restoreAll();
+    stubFetch({
+      station_information: [{ body: info }],
+      station_status: [
+        { body: fixture('bicimad-station-status.json') },
+        { body: fixture('bicimad-station-status.json') },
+      ],
+    });
+    // Move the clock past the cached station information, so this feed is read.
+    mock.timers.enable({ apis: ['Date'], now: Date.now() + 2 * 3_600_000 });
+
+    assert.equal((await getStation('1A')).station.id, lettered.station_id);
+    const { stations } = await findStations({ limit: 10 });
+    assert.ok(stations.some((station) => station.number === unnumbered.station_id));
   });
 });

@@ -1,44 +1,53 @@
 {
   "code": "00",
-  "description": "Data recovered  OK, (lapsed: 91 millsecs)",
-  "datetime": "2019-11-21T07:07:44.352933",
+  "description": " Data recovered OK  (lapsed: 447 millsecs)",
+  "datetime": "2026-12-16T18:29:17.600123",
   "data": [
     {
       "Arrive": [
         {
           "line": "27",
-          "stop": "62",
+          "stop": "72",
           "isHead": "False",
           "destination": "PLAZA CASTILLA",
           "deviation": 0,
-          "bus": 540,
-          "geometry": { "type": "Point", "coordinates": [-3.691451613067933, 40.408835411999064] },
-          "estimateArrive": 280,
-          "DistanceBus": 1005,
-          "positionTypeBus": "0"
-        },
-        {
-          "line": "45",
-          "stop": "62",
-          "isHead": "False",
-          "destination": "REINA VICTORIA",
-          "deviation": 0,
-          "bus": 6746,
-          "geometry": { "type": "Point", "coordinates": [-3.6928317878395864, 40.413189298653414] },
-          "estimateArrive": 71,
-          "DistanceBus": 363,
+          "bus": 532,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-3.6935163929479624, 40.41575867115893]
+          },
+          "estimateArrive": 155,
+          "DistanceBus": 392,
           "positionTypeBus": "0"
         },
         {
           "line": "27",
-          "stop": "62",
+          "stop": "72",
           "isHead": "False",
           "destination": "PLAZA CASTILLA",
           "deviation": 0,
-          "bus": 517,
-          "geometry": { "type": "Point", "coordinates": [-3.69348715193224, 40.40498402900478] },
+          "bus": 508,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-3.6920033496505575, 40.40825423864003]
+          },
           "estimateArrive": 999999,
-          "DistanceBus": 9373,
+          "DistanceBus": 674,
+          "positionTypeBus": "0"
+        },
+        {
+          "line": "C03",
+          "stop": "72",
+          "isHead": "False",
+          "destination": "ARGÜELLES",
+          "deviation": 0,
+          "bus": 115,
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-3.6926824094741875, 40.41241232769271]
+          },
+          "estimateArrive": 188,
+          "DistanceBus": 442,
           "positionTypeBus": "0"
         }
       ],

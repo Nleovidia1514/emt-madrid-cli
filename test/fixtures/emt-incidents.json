@@ -1,28 +1,101 @@
 {
   "code": "00",
+  "description": " Data recovered OK",
+  "datetime": "2026-12-16T18:29:20.631998",
   "data": [
     {
       "title": "Canal de Noticias de la Empresa Municipal de Transportes de Madrid",
       "link": "http://feeds.feedburner.com/emtmadrid",
+      "description": "Informaciones de interés para el cliente de EMT de Madrid",
+      "language": null,
+      "image": {
+        "title": "Canales de información de EMT",
+        "url": "http://feeds.emtmadrid.es:8082/images/logoemthorizontal.gif",
+        "link": "http://www.emtmadrid.es/",
+        "description": null
+      },
+      "copyright": "Empresa Municipal de Transportes de Madrid",
+      "webMaster": null,
+      "lastBuildDate": "Wed, 16 Dec 2026 15:55:18 GMT",
+      "ttl": "120",
+      "generator": null,
       "item": [
         {
-          "category": ["2", "143", "145"],
-          "GoogleTransitEffect": "09 - Parada trasladada",
-          "rssAfectaDesde": "17/09/2018 8:00:00",
-          "description": "Desde las 8:00 horas, las líneas 2, 143 y 145 trasladan la parada 151 &amp; sus avisos.<p><img src='http://feeds.emtmadrid.es:8082/images/icono.png'/></p>",
-          "pubDate": "Fri, 14 Sep 2018 14:19:48 GMT",
-          "title": "Obras: Doctor Esquerdo",
-          "rssAfectaHasta": "14/09/2019 16:28:00",
-          "link": "http://feeds.emtmadrid.es:8082/docs/traslado-parada-151.pdf",
-          "guid": "8C118D8E-5038-4DAC-801B-5148E73907E4"
+          "guid": "388E83B3-C3C6-4ACE-91F7-259123479E2F",
+          "title": "Obras: Ibiza. Afectada línea 2 de EMT.",
+          "description": "El 18 de diciembre, de 9:30 a 13:30 horas aproximadamente, la línea 2 tendrá retenciones y modificaciones en sus itinerarios en Ibiza, por obras. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+          "link": "http://feeds.emtmadrid.es:8082/docs/20261218-O-Ibiza.pdf",
+          "author": "cgi@emtmadrid.es",
+          "pubDate": "Wed, 16 Dec 2026 15:55:18 GMT",
+          "rssfinaldate": "15/01/2027 16:55:00",
+          "rsspublisher": "cgi@emtmadrid.es",
+          "rssAfectaDesde": "18/12/2026 9:30:00",
+          "rssAfectaHasta": "18/12/2026 13:30:00",
+          "GoogleTransitCause": "08 - Obras",
+          "GoogleTransitEffect": "05 - Desvío programado",
+          "category": "2",
+          "enclosure": {
+            "@url": "http://feeds.emtmadrid.es:8082/docs/20261218-O-Ibiza.pdf",
+            "@type": "application/pdf",
+            "@length": "99417"
+          },
+          "MEDIA": {
+            "@AltTitle": "",
+            "@AltDescription": "",
+            "@Format": "",
+            "@Type": ""
+          }
         },
         {
-          "category": "N26",
-          "rssAfectaDesde": "20/09/2018 23:00:00",
-          "description": "Desvío por obras.",
-          "pubDate": "Wed, 19 Sep 2018 10:00:00 GMT",
-          "title": "Desvío de la línea N26",
-          "guid": "0A1B2C3D-0000-4000-8000-000000000026"
+          "guid": "5ACFD2C2-9BA6-4D63-8B6E-3199CC53F537",
+          "title": "Obras: Maestro Guerrero. Afectadas 3 líneas de EMT.",
+          "description": "El 17 de diciembre, de 9:00 a 14:00 horas aproximadamente, las líneas 25, 39 y 158 tendrán retenciones y modificaciones en sus itinerarios en Maestro Guerrero, por obras. Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+          "link": "http://feeds.emtmadrid.es:8082/docs/20261217-O-Maestro-Guererro.pdf",
+          "author": "cgi@emtmadrid.es",
+          "pubDate": "Wed, 16 Dec 2026 15:52:19 GMT",
+          "rssfinaldate": "15/01/2027 16:51:00",
+          "rsspublisher": "cgi@emtmadrid.es",
+          "rssAfectaDesde": "17/12/2026 9:00:00",
+          "rssAfectaHasta": "17/12/2026 14:00:00",
+          "GoogleTransitCause": "08 - Obras",
+          "GoogleTransitEffect": "05.01 - Desvío programado (L-V)",
+          "category": ["25", "39", "158"],
+          "enclosure": {
+            "@url": "http://feeds.emtmadrid.es:8082/docs/20261217-O-Maestro-Guererro.pdf",
+            "@type": "application/pdf",
+            "@length": "145133"
+          },
+          "MEDIA": {
+            "@AltTitle": "",
+            "@AltDescription": "",
+            "@Format": "",
+            "@Type": ""
+          }
+        },
+        {
+          "guid": "9FD7E8AD-C4AD-41FC-8448-C03866E88C99",
+          "title": "Acto religioso en Atocha. Afectadas 3 líneas de EMT.",
+          "description": "El 6 de diciembre de 13:00 a 15:30 horas aproximadamente, las líneas 6, 26 y 32, tendrán retenciones y modificaciones en sus itinerarios en Atocha por acto religioso, según su desarrollo y de acuerdo con las restricciones de tráfico que realice Policía Municipal.  Ver más detalle en documento adjunto.<p><img src='http://feeds.emtmadrid.es:8082/images/00-Logo-RSS_Corporativo.png'/></p>",
+          "link": "http://feeds.emtmadrid.es:8082/docs/20261206-PR-San-Nicolas-Centro.pdf",
+          "author": "cgi@emtmadrid.es",
+          "pubDate": "Thu, 03 Dec 2026 09:00:32 GMT",
+          "rssfinaldate": "02/01/2027 10:00:00",
+          "rsspublisher": "cgi@emtmadrid.es",
+          "rssAfectaDesde": "06/12/2026 13:00:00",
+          "rssAfectaHasta": "06/12/2026 15:30:00",
+          "GoogleTransitCause": "11 - Acto religioso",
+          "GoogleTransitEffect": "05 - Desvío programado",
+          "enclosure": {
+            "@url": "http://feeds.emtmadrid.es:8082/docs/20261206-PR-San-Nicolas-Centro.pdf",
+            "@type": "application/pdf",
+            "@length": "72352"
+          },
+          "MEDIA": {
+            "@AltTitle": "",
+            "@AltDescription": "",
+            "@Format": "",
+            "@Type": ""
+          }
         }
       ]
     }

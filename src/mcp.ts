@@ -7,6 +7,7 @@ import {
   latitude,
   lineLabel,
   longitude,
+  searchWords,
   stationNumber,
   stopId,
   todayInMadrid,
@@ -36,7 +37,9 @@ export function createServer(emt = new EmtClient()): McpServer {
         'find_stops_near, then use its number with get_arrivals for real-time estimates or get_stop ' +
         'for the lines, first/last bus and frequencies (day_type LA = weekday, SA = Saturday, ' +
         'FE = Sunday and holidays). Bus tools need EMT MobilityLabs credentials; BiciMAD tools do not. ' +
-        'Cite the source field of each answer.',
+        'Cite the source field of each answer: when you show bus data, credit it as ' +
+        '"Powered by EMT de Madrid" with a link to http://www.emtmadrid.es, as EMT\'s terms of use ' +
+        'require. updated_at says when the data was produced.',
     },
   );
 
@@ -47,7 +50,7 @@ export function createServer(emt = new EmtClient()): McpServer {
       description:
         'EMT stops whose name contains every word of the query, ignoring case and accents. `total` counts all matches.',
       inputSchema: z.object({
-        query: z.string().min(2).max(80),
+        query: searchWords,
         limit: z.number().int().min(1).max(50).optional().describe('Default 10.'),
       }),
       annotations: READ_ONLY,
@@ -122,7 +125,8 @@ export function createServer(emt = new EmtClient()): McpServer {
     'get_service_alerts',
     {
       title: 'Service alerts',
-      description: 'EMT incidents (works, diversions, moved stops), optionally for one line.',
+      description:
+        'EMT incidents (works, diversions, moved stops) that have not ended, optionally for one line. `from` and `until` are ISO times. With `line`, alerts EMT tagged with no line (`lines: []`) are kept too, because they may affect it: read their text to tell.',
       inputSchema: z.object({ line: lineLabel.optional() }),
       annotations: READ_ONLY,
     },
@@ -135,7 +139,7 @@ export function createServer(emt = new EmtClient()): McpServer {
       description:
         'BiciMAD stations with bikes and free docks right now. Filter by words in the name or address, by distance from a point (nearest first), or both. `total` counts all matches. A station with `renting` or `returning` false is closed for that and keeps its last counts; check `last_reported`.',
       inputSchema: z.object({
-        query: z.string().min(2).max(80).optional(),
+        query: searchWords.optional(),
         lat: latitude.optional(),
         lon: longitude.optional(),
         radius_m: z.number().int().min(50).max(5000).optional().describe('Default 500.'),

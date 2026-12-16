@@ -8,6 +8,7 @@ import {
   latitude,
   lineLabel,
   longitude,
+  searchWords,
   stationNumber,
   stopId,
   todayInMadrid,
@@ -22,7 +23,7 @@ Buses (need EMT MobilityLabs credentials):
   emt arrivals <stop> [--line <line>]        Real-time arrivals at a stop
   emt stop <stop>                            Lines, first/last bus and frequencies of a stop
   emt stops search <words> [--limit <n>]     Stops whose name contains the words
-  emt stops near <lat> <lon> [--radius <m>]  Stops around a point (default 300 m)
+  emt stops near <lat>,<lon> [--radius <m>]  Stops around a point (default 300 m)
   emt lines [--date <YYYY-MM-DD>]            Lines in service (default today)
   emt line <line> [--direction 1|2]          Stops of a line in order (default direction 1)
   emt alerts [--line <line>]                 Service alerts
@@ -33,6 +34,7 @@ BiciMAD (no credentials):
 
   emt mcp                                    MCP server over stdio with the same data
 
+Bus data: Powered by EMT de Madrid (http://www.emtmadrid.es).
 Credentials: EMT_CLIENT_ID and EMT_PASS_KEY, or EMT_EMAIL and EMT_PASSWORD.
 Free registration: https://mobilitylabs.emtmadrid.es
 Exit codes: 0 ok, 1 upstream or network error, 2 usage, 3 credentials, 4 not found.
@@ -60,7 +62,9 @@ function integer(
 }
 
 function coordinate(value: string | undefined, schema: z.ZodType<number>, name: string): number {
-  if (value === undefined) throw new CliError('usage', `Missing ${name}. Run emt --help.`);
+  // Number('') is 0, so a blank coordinate would otherwise be read as a real one.
+  if (value === undefined || value.trim() === '')
+    throw new CliError('usage', `Missing ${name}. Run emt --help.`);
   return input(schema, Number(value), name);
 }
 
@@ -82,16 +86,24 @@ async function run(positionals: string[], values: Values): Promise<unknown> {
     case 'stops':
       if (rest[0] === 'search')
         return emt.searchStops(
-          required(rest.slice(1).join(' ') || undefined, 'words to search'),
+          input(
+            searchWords,
+            required(rest.slice(1).join(' ') || undefined, 'words to search'),
+            'words to search',
+          ),
           integer(values.limit, 'limit', 1, 200, 10),
         );
-      if (rest[0] === 'near')
+      if (rest[0] === 'near') {
+        // One "lat,lon" argument: Madrid's longitudes are negative, and a separate "-3.70"
+        // would be read as an option. "-- <lat> <lon>" still works.
+        const [lat, lon] = rest.slice(1).join(',').split(',');
         return emt.stopsNear(
-          coordinate(rest[1], latitude, 'latitude'),
-          coordinate(rest[2], longitude, 'longitude'),
+          coordinate(lat, latitude, 'latitude'),
+          coordinate(lon, longitude, 'longitude'),
           integer(values.radius, 'radius', 50, 1000, 300),
         );
-      throw new CliError('usage', 'Use emt stops search <words> or emt stops near <lat> <lon>.');
+      }
+      throw new CliError('usage', 'Use emt stops search <words> or emt stops near <lat>,<lon>.');
     case 'lines':
       return emt.lines(
         values.date === undefined ? todayInMadrid() : input(z.iso.date(), values.date, 'date'),
@@ -106,7 +118,7 @@ async function run(positionals: string[], values: Values): Promise<unknown> {
       if (rest[0] === 'stations') {
         const near = values.near?.split(',');
         return findStations({
-          query: values.query,
+          query: values.query === undefined ? undefined : input(searchWords, values.query, 'query'),
           near: near && {
             lat: coordinate(near[0], latitude, 'latitude in --near'),
             lon: coordinate(near[1], longitude, 'longitude in --near'),
@@ -152,6 +164,11 @@ function parseCommandLine(argv: string[]) {
 }
 
 async function main(argv: string[]): Promise<void> {
+  // `emt … | head` closes the pipe before the JSON is all written; that is not an error.
+  process.stdout.on('error', (error: NodeJS.ErrnoException) => {
+    if (error.code === 'EPIPE') process.exit(0);
+    throw error;
+  });
   try {
     const { values, positionals } = parseCommandLine(argv);
     if (values.version) {
