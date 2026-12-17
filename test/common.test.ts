@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { afterEach, describe, it, mock } from 'node:test';
 import { CliError, getJson, madridTimeToIso, matchesQuery, memo } from '../src/common.ts';
+
+async function listen(server: Server): Promise<number> {
+  await once(server.listen(0, '127.0.0.1'), 'listening');
+  return (server.address() as AddressInfo).port;
+}
 
 afterEach(() => {
   mock.timers.reset();
@@ -23,6 +31,37 @@ describe('getJson', () => {
       getJson('https://example.test/feed'),
       (error) => error instanceof CliError && error.code === 'network_error',
     );
+  });
+
+  it('refuses a redirect, so the credential headers never reach another host', async () => {
+    const reached: unknown[] = [];
+    const other = createServer((request, response) => {
+      reached.push(request.headers.password);
+      response.end('{}');
+    });
+    const otherPort = await listen(other);
+    // localhost and 127.0.0.1 are different origins, as a redirect to another host would be.
+    const origin = createServer((_request, response) => {
+      response.writeHead(302, { Location: `http://localhost:${otherPort}/` }).end();
+    });
+    const originPort = await listen(origin);
+
+    try {
+      await assert.rejects(
+        getJson(`http://127.0.0.1:${originPort}/login/`, { headers: { password: 'secret' } }),
+        (error) =>
+          error instanceof CliError &&
+          error.code === 'network_error' &&
+          error.message.includes('redirect') &&
+          !error.message.includes('secret'),
+      );
+      assert.deepEqual(reached, []);
+    } finally {
+      for (const server of [origin, other]) {
+        server.closeAllConnections();
+        server.close();
+      }
+    }
   });
 });
 

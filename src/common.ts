@@ -49,6 +49,8 @@ export async function getJson(
     const response = await fetch(url, {
       ...init,
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/json', ...init.headers },
+      // The credentials are plain headers, which fetch keeps when it follows a redirect to another host.
+      redirect: 'error',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     status = response.status;
@@ -58,8 +60,11 @@ export async function getJson(
     if (
       error instanceof TypeError ||
       (error instanceof DOMException && error.name === 'TimeoutError')
-    )
-      throw new CliError('network_error', `Could not reach ${host}: ${error.message}`);
+    ) {
+      // fetch says only "fetch failed"; its cause says why, such as "unexpected redirect".
+      const cause = error.cause instanceof Error ? ` (${error.cause.message})` : '';
+      throw new CliError('network_error', `Could not reach ${host}: ${error.message}${cause}`);
+    }
     throw error;
   }
   try {
